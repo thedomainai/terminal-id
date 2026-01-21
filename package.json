@@ -1,0 +1,60 @@
+{
+  "name": "terminal-id",
+  "displayName": "Terminal ID",
+  "description": "Provides unique terminal identification for agent monitoring",
+  "version": "0.1.0",
+  "publisher": "thedomainai",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "terminal-id.focusTerminal",
+        "title": "Terminal ID: Focus Terminal by Session ID"
+      },
+      {
+        "command": "terminal-id.listTerminals",
+        "title": "Terminal ID: List All Terminals"
+      }
+    ],
+    "configuration": {
+      "title": "Terminal ID",
+      "properties": {
+        "terminal-id.serverPort": {
+          "type": "number",
+          "default": 3002,
+          "description": "Port for the Terminal ID server"
+        },
+        "terminal-id.agentMonitorUrl": {
+          "type": "string",
+          "default": "http://localhost:3001",
+          "description": "Agent Monitor API URL"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@types/ws": "^8.5.10",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "ws": "^8.16.0"
+  }
+}
